@@ -55,10 +55,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #537b6b; outline-offs
 .collection { max-width: 1280px; margin: 0 auto; padding: 35px 5.5% 90px; }
 .collection-heading { display: flex; align-items: end; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 38px; }
 .collection-heading h2 { margin: 0; font-family: Georgia, serif; font-size: 38px; font-weight: 400; }
+.collection-intro { max-width: 430px; margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .search-box { width: 220px; height: 43px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #bcc0ba; }
 .search-box span { color: #858a84; }
 .search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); }
-.category-list { display: flex; gap: 8px; margin: 28px 0; }
+.category-heading { margin-top: 42px; }
+.category-heading .eyebrow { margin-bottom: 8px; }
+.category-heading h3 { margin: 0; font-family: Georgia, serif; font-size: 25px; font-weight: 400; }
+.category-list { display: flex; gap: 8px; margin: 16px 0 28px; }
 .category-list button { border: 1px solid var(--line); border-radius: 999px; background: transparent; color: #676d67; padding: 8px 14px; cursor: pointer; transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .15s ease; }
 .category-list button:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
 .category-list button.active { background: var(--ink); color: white; border-color: var(--ink); }

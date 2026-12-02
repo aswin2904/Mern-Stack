@@ -63,15 +63,22 @@ function Products() {
           <div>
             <p className="eyebrow">THE COLLECTION</p>
             <h2>Everyday favorites</h2>
+            <p className="collection-intro">Thoughtful picks for the little moments in your everyday.</p>
           </div>
           <label className="search-box">
             <span aria-hidden="true">⌕</span>
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products" />
           </label>
         </div>
-        <div className="category-list" aria-label="Product categories">
+        <div className="category-heading">
+          <div>
+            <p className="eyebrow">FIND YOUR NEXT FAVORITE</p>
+            <h3>Shop by category</h3>
+          </div>
+        </div>
+        <div className="category-list" role="group" aria-label="Filter products by category">
           {categories.map((item) => (
-            <button key={item} className={category === item ? 'active' : ''} type="button" onClick={() => setCategory(item)}>{item}</button>
+            <button key={item} className={category === item ? 'active' : ''} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>
           ))}
         </div>
         {loading ? <div className="state-card">Loading the collection...</div> : (

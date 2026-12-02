@@ -3,7 +3,6 @@ var userRoute=require("./Routing/userRouting")
 var productRoute=require("./Routing/productRouter")
 var cartRoute=require("./Routing/cartRouter")
 let database=require('./Config/db');
-let cors=require('cors');
 var env=require("dotenv")
 
 var port =5000;
@@ -19,10 +18,6 @@ server.use(require("cors")({
     credentials: true
 }));
 database();
-server.use(cors({
-  origin: 'http://localhost:5173',
-  credentials: true
-}));
 
 server.use("/auth",userRoute);
 server.use("/product",productRoute);
