@@ -1,0 +1,31 @@
+{
+  "name": "kec-demo-backend",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/VINOTHKUMAR-V-K/KEC_demo_project#readme",
+  "bugs": {
+    "url": "https://github.com/VINOTHKUMAR-V-K/KEC_demo_project/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VINOTHKUMAR-V-K/KEC_demo_project.git"
+  },
+  "license": "ISC",
+  "author": "vinoth",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.1",
+    "nodemon": "^3.1.14"
+  }
+}
