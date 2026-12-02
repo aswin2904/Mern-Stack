@@ -13,6 +13,9 @@ In development, the frontend uses the backend at `http://127.0.0.1:5000` by defa
 
 ## Production
 
-Create a production build with `npm run build`. When the frontend and API are hosted
-on different domains, set `VITE_API_URL` to the backend's public origin before building.
-For a same-origin deployment, the frontend uses relative API URLs by default.
+Create a production build with `npm run build`. Vercel can deploy this folder as the
+project root; `vercel.json` keeps client-side routes working on refresh.
+
+Set `VITE_API_URL` to the backend's public origin in Vercel before building. This is
+public configuration, not a secret. For a same-origin deployment, the frontend uses
+relative API URLs by default.

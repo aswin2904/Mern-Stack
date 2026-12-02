@@ -40,28 +40,23 @@ const additionalProducts = [
 ];
 
 const connectDB = async () => {
-  await mongoose
-    .connect(process.env.MONGO_URL)
-    .then(async () => {
-      console.log("Database connected successfully");
-      const count = await Product.countDocuments();
-      if (count === 0) {
-        await Product.insertMany([...starterProducts, ...additionalProducts]);
-        console.log("Starter products added");
-      } else {
-        const existingProducts = await Product.find({
-          name: { $in: additionalProducts.map((product) => product.name) }
-        }).select("name").lean();
-        const existingNames = new Set(existingProducts.map((product) => product.name));
-        const missingProducts = additionalProducts.filter((product) => !existingNames.has(product.name));
-        if (missingProducts.length) {
-          await Product.insertMany(missingProducts);
-          console.log("Additional product categories added");
-        }
-      }
-    })
-    .catch((err) => {
-      console.log("Mongodb error", err);
-    });
+  await mongoose.connect(process.env.MONGO_URL);
+  console.log("Database connected successfully");
+
+  const count = await Product.countDocuments();
+  if (count === 0) {
+    await Product.insertMany([...starterProducts, ...additionalProducts]);
+    console.log("Starter products added");
+  } else {
+    const existingProducts = await Product.find({
+      name: { $in: additionalProducts.map((product) => product.name) }
+    }).select("name").lean();
+    const existingNames = new Set(existingProducts.map((product) => product.name));
+    const missingProducts = additionalProducts.filter((product) => !existingNames.has(product.name));
+    if (missingProducts.length) {
+      await Product.insertMany(missingProducts);
+      console.log("Additional product categories added");
+    }
+  }
 };
 module.exports = connectDB;

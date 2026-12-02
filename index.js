@@ -5,8 +5,8 @@ var cartRoute=require("./Routing/cartRouter")
 let database=require('./Config/db');
 var env=require("dotenv")
 
-var port =5000;
 env.config()
+var port = process.env.PORT || 5000;
 let server=express();
 server.use(express.json());
 server.use(require("cors")({
@@ -17,12 +17,18 @@ server.use(require("cors")({
     ].filter(Boolean),
     credentials: true
 }));
-database();
-
 server.use("/auth",userRoute);
 server.use("/product",productRoute);
 server.use("/cart",cartRoute);
 
-server.listen(port,()=>{
-    console.log("server is a running successfully");
+const startServer = async () => {
+    await database();
+    server.listen(port,()=>{
+        console.log(`server is running successfully on port ${port}`);
+    });
+};
+
+startServer().catch((error) => {
+    console.error("Server startup failed", error);
+    process.exit(1);
 })
